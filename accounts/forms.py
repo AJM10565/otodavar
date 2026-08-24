@@ -10,7 +10,11 @@ class SignupForm(UserCreationForm):
     hebrew_name = forms.CharField(
         max_length=120,
         label="Your Hebrew name",
-        help_text="e.g. משה בן שרה. This is the only thing others ever see.",
+        help_text=(
+            "For davening, the custom is usually [name] בן/בת [mother’s name] — "
+            "especially for a refuah (e.g. משה בן שרה). Enter it the way your "
+            "family does; if unsure, ask your rav. This is the only thing others ever see."
+        ),
         widget=forms.TextInput(attrs={"dir": "rtl", "lang": "he"}),
     )
     consent = forms.BooleanField(

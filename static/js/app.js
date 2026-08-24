@@ -44,11 +44,12 @@ document.addEventListener("submit", function (e) {
     input.dispatchEvent(new Event("input", { bubbles: true }));
   }
 
-  function keyButton(label, onClick, wide) {
+  function keyButton(label, onClick, wide, title) {
     var b = document.createElement("button");
     b.type = "button";
     b.textContent = label;
     if (wide) b.className = "wide";
+    if (title) b.title = title;
     b.addEventListener("click", function () {
       onClick();
     });
@@ -63,8 +64,8 @@ document.addEventListener("submit", function (e) {
       container.appendChild(keyButton(ch, function () { insertAtCaret(input, ch); }));
     });
     // Quick helpers common to davening names.
-    container.appendChild(keyButton("\u05d1\u05df", function () { insertAtCaret(input, " \u05d1\u05df "); }, true)); // בן
-    container.appendChild(keyButton("\u05d1\u05ea", function () { insertAtCaret(input, " \u05d1\u05ea "); }, true)); // בת
+    container.appendChild(keyButton("\u05d1\u05df · son of", function () { insertAtCaret(input, " \u05d1\u05df "); }, true, "son of")); // בן
+    container.appendChild(keyButton("\u05d1\u05ea · daughter of", function () { insertAtCaret(input, " \u05d1\u05ea "); }, true, "daughter of")); // בת
     container.appendChild(keyButton("\u2423", function () { insertAtCaret(input, " "); }, true)); // space
     container.appendChild(keyButton("\u232b", function () { backspace(input); }, true)); // backspace
   }
