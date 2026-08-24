@@ -190,5 +190,3 @@ OTODAVAR_THIN_POOL_THRESHOLD = int(os.environ.get("OTODAVAR_THIN_POOL_THRESHOLD"
 # Demo safeguards.
 # Early-test banner: shown when set (any non-empty value is the banner text; "1" uses default copy).
 OTODAVAR_TEST_BANNER = os.environ.get("OTODAVAR_TEST_BANNER", "").strip()
-# Signup access code: when set, new signups must supply the matching code.
-OTODAVAR_SIGNUP_CODE = os.environ.get("OTODAVAR_SIGNUP_CODE", "").strip()

@@ -16,28 +16,14 @@ def _signup_data(**overrides):
     return data
 
 
-class SignupCodeTests(TestCase):
-    @override_settings(OTODAVAR_SIGNUP_CODE="")
-    def test_no_code_configured_allows_open_signup(self):
+class OpenSignupTests(TestCase):
+    def test_signup_is_open_no_invite_code(self):
         resp = self.client.post(reverse("signup"), _signup_data())
         self.assertRedirects(resp, reverse("dashboard"))
         self.assertTrue(User.objects.filter(username="friend1").exists())
 
-    @override_settings(OTODAVAR_SIGNUP_CODE="letmein")
-    def test_wrong_code_rejected(self):
-        resp = self.client.post(reverse("signup"), _signup_data(access_code="nope"))
-        self.assertEqual(resp.status_code, 200)
-        self.assertFalse(User.objects.filter(username="friend1").exists())
-
-    @override_settings(OTODAVAR_SIGNUP_CODE="letmein")
-    def test_correct_code_allows_signup(self):
-        resp = self.client.post(reverse("signup"), _signup_data(access_code="letmein"))
-        self.assertRedirects(resp, reverse("dashboard"))
-        self.assertTrue(User.objects.filter(username="friend1").exists())
-
-    @override_settings(OTODAVAR_SIGNUP_CODE="letmein")
-    def test_missing_code_rejected_when_required(self):
-        resp = self.client.post(reverse("signup"), _signup_data())
+    def test_consent_required(self):
+        resp = self.client.post(reverse("signup"), _signup_data(consent=""))
         self.assertEqual(resp.status_code, 200)
         self.assertFalse(User.objects.filter(username="friend1").exists())
 

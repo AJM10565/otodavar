@@ -24,7 +24,6 @@ Priority: P1 = core/user-visible, P2 = important, P3 = nice-to-have.
 - [ ] **P1 — Login / logout** (returning user) — _integration: `test_accounts.py::test_login_logout`_
 - [ ] **P1 — Empty-pool state** — "Baruch Hashem" message + resource links render — _integration: `test_pool_view.py`_
 - [ ] **P1 — Consent not checked → signup rejected** — _integration: none yet_
-- [ ] **P2 — Invite-code gate** — wrong code rejected, correct code accepted — _integration: `test_safeguards.py`_
 - [ ] **P2 — HTMX tag suggestions** — typeahead renders existing canonical tags as you type — _integration: `test_hardening.py::SuggestEndpointTests` (endpoint only, not rendered)_
 - [ ] **P2 — Delete my account** — confirm dialog + data erased, redirected home — _integration: `test_hardening.py::DeleteAccountTests`_
 - [ ] **P2 — Empty banner + privacy page** — test banner shows when set; `/privacy/` renders and is linked — _integration: `test_safeguards.py`, `test_hardening.py`_
