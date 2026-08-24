@@ -1,0 +1,3 @@
+# Dev/test-only dependencies. Not installed in the production image.
+-r requirements.txt
+playwright==1.62.0
