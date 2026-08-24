@@ -1,7 +1,7 @@
 ---
 title: "feat: OtoDavar v1 — same-need prayer matching web app"
 type: feat
-status: active
+status: completed
 created: 2026-08-23
 origin: docs/brainstorms/otodavar-requirements.md
 depth: deep
