@@ -15,6 +15,7 @@ row. The goal is to progressively add real-browser coverage for the important fl
 
 - [x] **Home page renders** — hero copy, self-hosted CSS applies under CSP, no failed requests (`test_home_design_and_assets_load`)
 - [x] **Signup → add need → pool happy path** — consent checkbox, dashboard, add Refuah need, pool shows a real match, no console errors (`test_signup_to_pool_flow`)
+- [x] **On-screen Hebrew keyboard** — collapsed by default, toggles open, taps insert Hebrew into the name field (`test_hebrew_keyboard`)
 
 ## Gaps to build (browser e2e)
 

@@ -8,6 +8,41 @@
   --font-serif: Georgia, Cambria, serif;
 }
 
+/* On-screen Hebrew keyboard (opt-in, collapsed by default). */
+@layer components {
+  .hebrew-kb-toggle {
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    color: #b8894b;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .hebrew-kb {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border: 1px solid rgba(184, 137, 75, 0.4);
+    border-radius: 0.5rem;
+    background: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    direction: rtl;
+  }
+  .hebrew-kb[hidden] { display: none; }
+  .hebrew-kb button {
+    min-width: 2rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid rgba(184, 137, 75, 0.35);
+    border-radius: 0.375rem;
+    background: #faf6ec;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .hebrew-kb button:hover { background: #f0e7d2; }
+  .hebrew-kb button.wide { min-width: 3.5rem; font-size: 0.9rem; }
+}
+
 /* Form inputs styled globally so templates need no inline <style> (keeps CSP strict). */
 @layer base {
   main input[type="text"],

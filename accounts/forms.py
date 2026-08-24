@@ -12,6 +12,7 @@ class SignupForm(UserCreationForm):
         max_length=120,
         label="Your Hebrew name",
         help_text="e.g. משה בן שרה. This is the only thing others ever see.",
+        widget=forms.TextInput(attrs={"dir": "rtl", "lang": "he"}),
     )
     access_code = forms.CharField(
         required=False,

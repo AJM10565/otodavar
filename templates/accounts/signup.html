@@ -12,6 +12,10 @@
     <div>
       <label class="block text-sm font-semibold mb-1">{{ field.label }}</label>
       {{ field }}
+      {% if field.name == 'hebrew_name' %}
+        <button type="button" class="hebrew-kb-toggle" data-hebrew-toggle aria-expanded="false">⌨ Hebrew keyboard</button>
+        <div class="hebrew-kb" id="hebrew-keyboard" data-target="#id_hebrew_name" hidden></div>
+      {% endif %}
       {% if field.help_text %}<p class="text-xs text-ink/60 mt-1">{{ field.help_text }}</p>{% endif %}
       {% for error in field.errors %}<p class="text-xs text-red-700 mt-1">{{ error }}</p>{% endfor %}
     </div>

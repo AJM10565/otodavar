@@ -106,6 +106,21 @@ class CoreFlowE2E(StaticLiveServerTestCase):
         # No third-party origins and no blocked assets.
         self.assertEqual(self.failed_requests, [], f"failed requests: {self.failed_requests}")
 
+    def test_hebrew_keyboard(self):
+        page = self.page
+        page.goto(self._url("/signup/"))
+        # Collapsed by default.
+        self.assertFalse(page.locator("#hebrew-keyboard").is_visible())
+        page.get_by_role("button", name="Hebrew keyboard").click()
+        self.assertTrue(page.locator("#hebrew-keyboard").is_visible())
+        page.screenshot(path=str(SHOTS / "06-hebrew-keyboard.png"), full_page=True)
+        # Tap aleph, bet, then the בן helper.
+        page.locator("#hebrew-keyboard button", has_text="\u05d0").first.click()
+        page.locator("#hebrew-keyboard button", has_text="\u05d1").first.click()
+        val = page.eval_on_selector("#id_hebrew_name", "el => el.value")
+        self.assertIn("\u05d0", val)
+        self.assertIn("\u05d1", val)
+
     def test_signup_to_pool_flow(self):
         page = self.page
 
