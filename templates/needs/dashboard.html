@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My names to daven for — OtoDavar{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold text-deep">Your needs</h1>
+  <a href="{% url 'register_need' %}" class="rounded-md bg-deep text-white px-4 py-2 text-sm">Add a need</a>
+</div>
+
+{% if needs %}
+  <ul class="space-y-3">
+    {% for need in needs %}
+      <li class="rounded-md border border-gold/40 bg-white/60 px-4 py-3 flex items-center justify-between">
+        <div>
+          <p class="font-semibold">{{ need.broad_category.name }}</p>
+          {% if need.raw_text %}<p class="text-sm text-ink/70">{{ need.raw_text }}</p>{% endif %}
+        </div>
+        <a href="{% url 'pool' need.id %}" class="text-gold underline text-sm">See names to daven for</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-ink/70">You haven’t added a need yet.
+    <a href="{% url 'register_need' %}" class="text-gold underline">Add one</a> to be matched with others.</p>
+{% endif %}
+{% endblock %}

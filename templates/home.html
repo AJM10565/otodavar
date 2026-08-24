@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}OtoDavar — Pray for someone who needs the same thing{% endblock %}
+{% block content %}
+<section class="text-center py-8">
+  <h1 class="text-4xl font-bold text-deep mb-3">OtoDavar</h1>
+  <p class="text-lg mb-6">Pray for someone who needs the same thing.</p>
+
+  <div class="max-w-xl mx-auto text-left space-y-4 text-ink/90">
+    <p>
+      The Gemara (Bava Kamma 92a) teaches that one who prays for another person
+      while needing <span class="italic">אותו דבר</span> — “the same thing” — is
+      answered first.
+    </p>
+    <p>
+      OtoDavar privately connects people who share the same need — whether it’s
+      health, a shidduch, children, parnassah, or something heavier — so each can
+      daven for the other. You don’t find people. OtoDavar finds someone for you
+      to daven for.
+    </p>
+    <p class="text-sm text-ink/70">
+      Your identity stays private. Only your Hebrew name is ever shared, and only
+      with someone who needs the same thing you do.
+    </p>
+  </div>
+
+  <div class="mt-8 space-x-3">
+    {% if user.is_authenticated %}
+      <a href="{% url 'dashboard' %}" class="inline-block rounded-md bg-deep text-white px-5 py-2">My names to daven for</a>
+    {% else %}
+      <a href="{% url 'signup' %}" class="inline-block rounded-md bg-deep text-white px-5 py-2">Join</a>
+      <a href="{% url 'login' %}" class="inline-block rounded-md border border-deep px-5 py-2">Sign in</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

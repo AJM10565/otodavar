@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}OtoDavar{% endblock %}
+{% block content %}
+<div class="max-w-xl">
+  <h1 class="text-2xl font-bold text-deep mb-3">Baruch Hashem</h1>
+  <p class="mb-4">
+    {% if need.broad_category.empty_pool_message %}
+      {{ need.broad_category.empty_pool_message }}
+    {% else %}
+      Right now, no one else here shares this need. Baruch Hashem, it’s rare enough
+      that we couldn’t find someone with אותו דבר. We’ll quietly connect you the
+      moment someone does — and in the meantime, your name is here waiting to be a
+      source of tefillah for another.
+    {% endif %}
+  </p>
+
+  {% if resource_links %}
+    <div class="mt-6 rounded-md border border-gold/40 bg-white/60 px-4 py-4">
+      <p class="text-sm text-ink/80 mb-3">If it would help, these people are here for you:</p>
+      <ul class="space-y-2">
+        {% for link in resource_links %}
+          <li>
+            <a href="{{ link.url }}" class="text-gold underline" target="_blank" rel="noopener">{{ link.label }}</a>
+            {% if link.blurb %}<span class="text-xs text-ink/60"> — {{ link.blurb }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <p class="mt-6 text-sm"><a href="{% url 'dashboard' %}" class="text-gold underline">← Back to your needs</a></p>
+</div>
+{% endblock %}

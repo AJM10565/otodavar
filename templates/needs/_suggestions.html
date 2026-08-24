@@ -1,0 +1,6 @@
+{% if tags %}
+<div class="text-xs text-ink/70">
+  Others have used:
+  {% for tag in tags %}<span class="inline-block rounded bg-gold/15 px-2 py-0.5 mr-1 mb-1">{{ tag.name }}</span>{% endfor %}
+</div>
+{% endif %}

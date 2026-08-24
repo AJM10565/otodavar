@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Sign in — OtoDavar{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold text-deep mb-4">Sign in</h1>
+<form method="post" class="space-y-4 max-w-md">
+  {% csrf_token %}
+  {% for field in form %}
+    <div>
+      <label class="block text-sm font-semibold mb-1">{{ field.label }}</label>
+      {{ field }}
+      {% for error in field.errors %}<p class="text-xs text-red-700 mt-1">{{ error }}</p>{% endfor %}
+    </div>
+  {% endfor %}
+  {% if form.non_field_errors %}
+    <p class="text-xs text-red-700">{{ form.non_field_errors }}</p>
+  {% endif %}
+  <button type="submit" class="rounded-md bg-deep text-white px-5 py-2">Sign in</button>
+</form>
+<p class="text-sm mt-4">New here? <a href="{% url 'signup' %}" class="text-gold underline">Join OtoDavar</a></p>
+<style>input{border:1px solid #b8894b66;border-radius:.375rem;padding:.4rem .6rem;width:100%;background:#fff}</style>
+{% endblock %}
