@@ -1,4 +1,5 @@
 from django import forms
+from django.conf import settings
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 
@@ -12,6 +13,24 @@ class SignupForm(UserCreationForm):
         label="Your Hebrew name",
         help_text="e.g. משה בן שרה. This is the only thing others ever see.",
     )
+    access_code = forms.CharField(
+        required=False,
+        label="Invite code",
+        help_text="Enter the code you were given to join this test.",
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Only show/require the invite code when one is configured.
+        if not settings.OTODAVAR_SIGNUP_CODE:
+            self.fields.pop("access_code")
+
+    def clean_access_code(self):
+        expected = settings.OTODAVAR_SIGNUP_CODE
+        provided = self.cleaned_data.get("access_code", "").strip()
+        if expected and provided != expected:
+            raise forms.ValidationError("That invite code isn’t right.")
+        return provided
 
     class Meta:
         model = User

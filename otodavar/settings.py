@@ -22,7 +22,27 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 
-ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+ALLOWED_HOSTS = [
+    h.strip()
+    for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    if h.strip()
+]
+
+# Cloud Run injects the service URL; trust it for host + CSRF automatically.
+_cloud_run_url = os.environ.get("CLOUD_RUN_SERVICE_URL", "").strip()
+
+CSRF_TRUSTED_ORIGINS = [
+    o.strip()
+    for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
+    if o.strip()
+]
+if _cloud_run_url:
+    host = _cloud_run_url.replace("https://", "").replace("http://", "").strip("/")
+    if host and host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(host)
+    origin = f"https://{host}"
+    if origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(origin)
 
 
 INSTALLED_APPS = [
@@ -60,6 +80,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "accounts.context_processors.site_flags",
             ],
         },
     },
@@ -102,10 +123,24 @@ STORAGES = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Auth redirects
+# Behind Cloud Run's TLS-terminating proxy.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+if not DEBUG:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_SSL_REDIRECT = os.environ.get("DJANGO_SSL_REDIRECT", "1") == "1"
+    SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "3600"))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "dashboard"
 LOGOUT_REDIRECT_URL = "home"
 
 # Matching: thin sub-tag pool falls back to the broad category pool below this size.
 OTODAVAR_THIN_POOL_THRESHOLD = int(os.environ.get("OTODAVAR_THIN_POOL_THRESHOLD", "3"))
+
+# Demo safeguards.
+# Early-test banner: shown when set (any non-empty value is the banner text; "1" uses default copy).
+OTODAVAR_TEST_BANNER = os.environ.get("OTODAVAR_TEST_BANNER", "").strip()
+# Signup access code: when set, new signups must supply the matching code.
+OTODAVAR_SIGNUP_CODE = os.environ.get("OTODAVAR_SIGNUP_CODE", "").strip()
