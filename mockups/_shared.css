@@ -1,0 +1,66 @@
+/* Shared look for landing mockups — mirrors the app theme. */
+:root{
+  --parchment:#faf6ec; --ink:#2b2620; --gold:#b8894b; --deep:#3b3a5a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--parchment);color:var(--ink);
+  font-family:Georgia,Cambria,serif;min-height:100vh;display:flex;flex-direction:column}
+header{border-bottom:1px solid rgba(184,137,75,.3)}
+.bar{max-width:52rem;margin:0 auto;padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:1.5rem;font-weight:700;color:var(--deep)}
+nav a{font-size:.9rem;color:var(--ink);text-decoration:none;margin-left:1rem}
+main{flex:1;max-width:52rem;margin:0 auto;padding:2.5rem 1.25rem;width:100%;text-align:center}
+footer{border-top:1px solid rgba(184,137,75,.3);text-align:center;font-size:.75rem;color:rgba(43,38,32,.6);padding:1rem}
+.btn{display:inline-block;border-radius:.375rem;padding:.55rem 1.25rem;text-decoration:none;font-size:1rem}
+.btn-primary{background:var(--deep);color:#fff}
+.btn-outline{border:1px solid var(--deep);color:var(--deep)}
+.cta{margin-top:2rem;display:flex;gap:.75rem;justify-content:center}
+.lead{font-size:1.15rem;margin:.25rem 0 1.5rem}
+.body-copy{max-width:36rem;margin:0 auto;text-align:left;color:rgba(43,38,32,.9);line-height:1.6}
+.body-copy p{margin:.75rem 0}
+.muted{font-size:.9rem;color:rgba(43,38,32,.7)}
+
+/* Gemara quote hero */
+.quote{margin:1rem auto 1.5rem;max-width:40rem}
+.quote .he{direction:rtl;font-size:2rem;line-height:1.5;color:var(--deep);font-weight:700}
+.rule{width:4rem;height:2px;background:var(--gold);margin:1rem auto;border:0}
+.quote .en{font-style:italic;color:rgba(43,38,32,.8)}
+.quote .src{font-size:.8rem;color:var(--gold);margin-top:.35rem;letter-spacing:.02em}
+
+/* Sample "daven for" card */
+.cardwrap{max-width:34rem;margin:1.75rem auto 0;position:relative}
+.card{border:1px solid rgba(184,137,75,.4);background:rgba(255,255,255,.7);
+  border-radius:.6rem;padding:1rem 1.25rem;text-align:right;direction:rtl;
+  box-shadow:0 1px 0 rgba(184,137,75,.15)}
+.card .label{font-size:.75rem;color:var(--gold);direction:ltr;text-align:left;margin-bottom:.35rem;letter-spacing:.03em}
+.card .name{font-size:1.35rem;color:var(--deep);font-weight:700}
+.card .need{direction:ltr;text-align:left;font-size:.9rem;color:rgba(43,38,32,.75);margin-top:.35rem}
+
+/* 3-step strip */
+.steps{display:flex;gap:1rem;max-width:40rem;margin:2rem auto 0;justify-content:center;flex-wrap:wrap}
+.step{flex:1;min-width:9rem;background:rgba(255,255,255,.5);border:1px solid rgba(184,137,75,.3);
+  border-radius:.5rem;padding:1rem}
+.step .n{width:1.6rem;height:1.6rem;border-radius:999px;background:var(--deep);color:#fff;
+  display:flex;align-items:center;justify-content:center;margin:0 auto .5rem;font-size:.85rem}
+.step p{font-size:.85rem;margin:0;color:rgba(43,38,32,.85)}
+
+/* Motion */
+@keyframes slideInRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.anim-slide{animation:slideInRight .9s ease-out both}
+.anim-up{animation:fadeUp .8s ease-out both}
+.d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}
+
+/* Rotating cards */
+.rotor{position:relative;height:7rem}
+.rotor .card{position:absolute;inset:0;opacity:0;animation:rot 9s infinite}
+.rotor .card:nth-child(1){animation-delay:0s}
+.rotor .card:nth-child(2){animation-delay:3s}
+.rotor .card:nth-child(3){animation-delay:6s}
+@keyframes rot{0%{opacity:0;transform:translateY(8px)}
+  6%{opacity:1;transform:translateY(0)}28%{opacity:1}34%{opacity:0}100%{opacity:0}}
+
+@media (prefers-reduced-motion: reduce){
+  .anim-slide,.anim-up,.rotor .card{animation:none !important;opacity:1 !important;transform:none !important}
+  .rotor{height:auto}.rotor .card{position:relative;opacity:1;margin-bottom:.6rem}
+}

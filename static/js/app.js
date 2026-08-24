@@ -69,9 +69,26 @@ document.addEventListener("submit", function (e) {
     container.appendChild(keyButton("\u232b", function () { backspace(input); }, true)); // backspace
   }
 
+  function syncMotionLabels() {
+    var off = document.documentElement.classList.contains("no-anim");
+    document.querySelectorAll("[data-motion-toggle]").forEach(function (b) {
+      b.textContent = off ? "Enable motion" : "Reduce motion";
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var kb = document.getElementById("hebrew-keyboard");
     if (kb) build(kb);
+
+    // Motion toggle (persists in localStorage; init class set by motion-init.js).
+    syncMotionLabels();
+    document.querySelectorAll("[data-motion-toggle]").forEach(function (toggle) {
+      toggle.addEventListener("click", function () {
+        var off = document.documentElement.classList.toggle("no-anim");
+        try { localStorage.setItem("otodavar-motion", off ? "off" : "on"); } catch (e) {}
+        syncMotionLabels();
+      });
+    });
 
     document.querySelectorAll("[data-hebrew-toggle]").forEach(function (toggle) {
       toggle.addEventListener("click", function () {

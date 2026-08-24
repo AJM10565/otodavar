@@ -1,21 +1,23 @@
 {% extends "base.html" %}
 {% block title %}OtoDavar — Pray for someone who needs the same thing{% endblock %}
 {% block content %}
-<section class="text-center py-8">
-  <h1 class="text-4xl font-bold text-deep mb-3">OtoDavar</h1>
-  <p class="text-lg mb-6">Pray for someone who needs the same thing.</p>
+<section class="text-center py-6">
+  <!-- Gemara quote hero -->
+  <div class="quote anim-slide">
+    <div class="he">כל הַמְבַקֵּשׁ רַחֲמִים עַל חֲבֵרוֹ וְהוּא צָרִיךְ לְאוֹתוֹ דָּבָר — הוּא נַעֲנֶה תְּחִלָּה</div>
+    <hr class="rule">
+    <div class="en">One who prays for another, while needing the same thing, is answered first.</div>
+    <div class="src">— Bava Kamma 92a</div>
+  </div>
 
-  <div class="max-w-xl mx-auto text-left space-y-4 text-ink/90">
+  <p class="text-lg mb-4 anim-up d1">Pray for someone who needs the same thing.</p>
+
+  <!-- V1 body copy -->
+  <div class="max-w-xl mx-auto text-left space-y-4 text-ink/90 anim-up d1">
     <p>
-      The Gemara (Bava Kamma 92a) teaches that one who prays for another person
-      while needing <span class="italic">אותו דבר</span> — “the same thing” — is
-      answered first.
-    </p>
-    <p>
-      OtoDavar privately connects people who share the same need — whether it’s
-      health, a shidduch, children, parnassah, or something heavier — so each can
-      daven for the other. You don’t find people. OtoDavar finds someone for you
-      to daven for.
+      OtoDavar privately connects people who share the same need — health, a shidduch,
+      children, parnassah, or something heavier — so each can daven for the other.
+      You don’t find people. OtoDavar finds someone for you to daven for.
     </p>
     <p class="text-sm text-ink/70">
       Your identity stays private. Only your Hebrew name is ever shared, and only
@@ -23,13 +25,36 @@
     </p>
   </div>
 
-  <div class="mt-8 space-x-3">
+  <!-- Rotating example cards -->
+  <div class="anim-up d2">
+    <div class="rotor">
+      <div class="card"><div class="label">Today, please daven for</div>
+        <div class="name">חַנָּה בַּת שָׂרָה</div><div class="need">who also needs a refuah shleimah.</div></div>
+      <div class="card"><div class="label">Today, please daven for</div>
+        <div class="name">מֹשֶׁה בֶּן שָׂרָה</div><div class="need">who is also looking for a shidduch.</div></div>
+      <div class="card"><div class="label">Today, please daven for</div>
+        <div class="name">דָּוִד בֶּן לֵאָה</div><div class="need">who also needs parnassah.</div></div>
+    </div>
+  </div>
+
+  <!-- 3-step how it works -->
+  <div class="steps anim-up d3">
+    <div class="step"><div class="n">1</div><p>Add your Hebrew name and what you need.</p></div>
+    <div class="step"><div class="n">2</div><p>We quietly match you with someone who needs the same thing.</p></div>
+    <div class="step"><div class="n">3</div><p>You daven for each other — no names to search, nothing public.</p></div>
+  </div>
+
+  <div class="mt-8 space-x-3 anim-up d3">
     {% if user.is_authenticated %}
       <a href="{% url 'dashboard' %}" class="inline-block rounded-md bg-deep text-white px-5 py-2">My names to daven for</a>
     {% else %}
       <a href="{% url 'signup' %}" class="inline-block rounded-md bg-deep text-white px-5 py-2">Join</a>
       <a href="{% url 'login' %}" class="inline-block rounded-md border border-deep px-5 py-2">Sign in</a>
     {% endif %}
+  </div>
+
+  <div>
+    <button type="button" class="motion-toggle" data-motion-toggle>Reduce motion</button>
   </div>
 </section>
 {% endblock %}

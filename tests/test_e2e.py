@@ -91,17 +91,22 @@ class CoreFlowE2E(StaticLiveServerTestCase):
     def test_home_design_and_assets_load(self):
         page = self.page
         page.goto(self._url("/"))
+        # Freeze entrance animations so the still is clean (not mid-fade).
+        page.evaluate("document.documentElement.classList.add('no-anim')")
         page.screenshot(path=str(SHOTS / "01-home.png"), full_page=True)
 
         # Core hero content is present.
         self.assertTrue(page.get_by_text("Pray for someone who needs the same thing").first.is_visible())
 
-        # Our self-hosted CSS actually applied (custom theme color on the H1),
+        # Our self-hosted CSS actually applied (themed color on the quote hero),
         # proving the stylesheet loaded under the strict CSP.
         color = page.eval_on_selector(
-            "h1", "el => getComputedStyle(el).color"
+            ".quote .he", "el => getComputedStyle(el).color"
         )
         self.assertNotEqual(color, "rgb(0, 0, 0)")  # themed, not default black
+
+        # Gemara quote + a sample card are present.
+        self.assertTrue(page.get_by_text("Bava Kamma 92a").first.is_visible())
 
         # No third-party origins and no blocked assets.
         self.assertEqual(self.failed_requests, [], f"failed requests: {self.failed_requests}")

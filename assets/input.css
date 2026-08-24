@@ -8,6 +8,53 @@
   --font-serif: Georgia, Cambria, serif;
 }
 
+/* ---- Landing page ---- */
+@layer components {
+  .quote { max-width: 40rem; margin: 0.5rem auto 1.5rem; }
+  .quote .he { direction: rtl; font-size: 2rem; line-height: 1.5; color: #3b3a5a; font-weight: 700; }
+  .quote .rule { width: 4rem; height: 2px; background: #b8894b; margin: 1rem auto; border: 0; }
+  .quote .en { font-style: italic; color: rgba(43, 38, 32, 0.8); }
+  .quote .src { font-size: 0.8rem; color: #b8894b; margin-top: 0.35rem; letter-spacing: 0.02em; }
+
+  .rotor { position: relative; height: 7rem; max-width: 34rem; margin: 1.75rem auto 0; }
+  .rotor .card {
+    position: absolute; inset: 0; opacity: 0;
+    border: 1px solid rgba(184, 137, 75, 0.4); background: rgba(255, 255, 255, 0.7);
+    border-radius: 0.6rem; padding: 1rem 1.25rem; text-align: right; direction: rtl;
+    animation: oto-rot 9s infinite;
+  }
+  .rotor .card:nth-child(1) { animation-delay: 0s; }
+  .rotor .card:nth-child(2) { animation-delay: 3s; }
+  .rotor .card:nth-child(3) { animation-delay: 6s; }
+  .rotor .label { font-size: 0.75rem; color: #b8894b; direction: ltr; text-align: left; margin-bottom: 0.35rem; letter-spacing: 0.03em; }
+  .rotor .name { font-size: 1.35rem; color: #3b3a5a; font-weight: 700; }
+  .rotor .need { direction: ltr; text-align: left; font-size: 0.9rem; color: rgba(43, 38, 32, 0.75); margin-top: 0.35rem; }
+
+  .steps { display: flex; gap: 1rem; max-width: 40rem; margin: 2rem auto 0; justify-content: center; flex-wrap: wrap; }
+  .step { flex: 1; min-width: 9rem; background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(184, 137, 75, 0.3); border-radius: 0.5rem; padding: 1rem; }
+  .step .n { width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #3b3a5a; color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem; font-size: 0.85rem; }
+  .step p { font-size: 0.85rem; margin: 0; color: rgba(43, 38, 32, 0.85); }
+
+  .motion-toggle { margin-top: 1.5rem; font-size: 0.75rem; color: rgba(43, 38, 32, 0.55); text-decoration: underline; cursor: pointer; background: none; border: 0; }
+}
+
+@keyframes oto-slide-right { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes oto-fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes oto-rot { 0% { opacity: 0; transform: translateY(8px); } 6% { opacity: 1; transform: translateY(0); } 28% { opacity: 1; } 34% { opacity: 0; } 100% { opacity: 0; } }
+
+.anim-slide { animation: oto-slide-right 0.9s ease-out both; }
+.anim-up { animation: oto-fade-up 0.8s ease-out both; }
+.d1 { animation-delay: 0.15s; } .d2 { animation-delay: 0.35s; } .d3 { animation-delay: 0.55s; }
+
+/* Motion disabled: via user toggle (.no-anim on <html>) or OS reduced-motion. */
+.no-anim .anim-slide, .no-anim .anim-up, .no-anim .rotor .card { animation: none !important; opacity: 1 !important; transform: none !important; }
+.no-anim .rotor { height: auto; }
+.no-anim .rotor .card { position: relative; opacity: 1; margin-bottom: 0.6rem; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-slide, .anim-up, .rotor .card { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .rotor { height: auto; } .rotor .card { position: relative; opacity: 1; margin-bottom: 0.6rem; }
+}
+
 /* On-screen Hebrew keyboard (opt-in, collapsed by default). */
 @layer components {
   .hebrew-kb-toggle {
