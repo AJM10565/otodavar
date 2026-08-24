@@ -27,7 +27,7 @@ class PoolViewTests(TestCase):
         na = self._need(a)
         self._need(b)
         self.client.login(username="a", password="daven-strong-42")
-        resp = self.client.get(reverse("pool", args=[na.id]))
+        resp = self.client.get(reverse("pool", args=[na.public_id]))
         self.assertContains(resp, "דוד בן לאה")
         self.assertNotContains(resp, "משה בן שרה")  # self excluded
 
@@ -38,7 +38,7 @@ class PoolViewTests(TestCase):
             broad_category=self.refuah, label="Chai Lifeline", url="https://example.org"
         )
         self.client.login(username="a", password="daven-strong-42")
-        resp = self.client.get(reverse("pool", args=[na.id]))
+        resp = self.client.get(reverse("pool", args=[na.public_id]))
         self.assertContains(resp, "Baruch Hashem, this is rare.")
         self.assertContains(resp, "Chai Lifeline")
 
@@ -46,16 +46,16 @@ class PoolViewTests(TestCase):
         a = make_user("a", "משה בן שרה")
         na = self._need(a)
         self.client.login(username="a", password="daven-strong-42")
-        resp = self.client.get(reverse("pool", args=[na.id]))
+        resp = self.client.get(reverse("pool", args=[na.public_id]))
         self.assertEqual(resp.status_code, 200)
 
     def test_empty_flips_to_pool_when_match_appears(self):
         a = make_user("a", "משה בן שרה")
         na = self._need(a)
         self.client.login(username="a", password="daven-strong-42")
-        first = self.client.get(reverse("pool", args=[na.id]))
+        first = self.client.get(reverse("pool", args=[na.public_id]))
         self.assertContains(first, "Baruch Hashem")
         b = make_user("b", "דוד בן לאה")
         self._need(b)
-        second = self.client.get(reverse("pool", args=[na.id]))
+        second = self.client.get(reverse("pool", args=[na.public_id]))
         self.assertContains(second, "דוד בן לאה")

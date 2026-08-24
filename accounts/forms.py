@@ -18,6 +18,15 @@ class SignupForm(UserCreationForm):
         label="Invite code",
         help_text="Enter the code you were given to join this test.",
     )
+    consent = forms.BooleanField(
+        required=True,
+        label="I understand and agree",
+        help_text=(
+            "I understand OtoDavar stores my Hebrew name and my stated need in order "
+            "to match me with others for tefillah, and that my Hebrew name may be "
+            "shown to others who share the same need. I consent to this."
+        ),
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

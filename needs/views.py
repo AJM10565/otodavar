@@ -1,5 +1,6 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from .matching import pool_for_need
 from .models import BroadCategory, CanonicalTag, Need
@@ -35,15 +36,21 @@ def register_need(request):
         )
         for tag in normalize(raw_text, category):
             need.canonical_tags.add(tag)
-        return redirect("pool", need_id=need.id)
+        return redirect("pool", public_id=need.public_id)
     return render(request, "needs/register.html", {"categories": categories})
 
 
 @login_required
+@require_POST
 def suggest_tags(request):
-    """HTMX typeahead: active canonical tags in a category matching a prefix."""
-    category_id = request.GET.get("broad_category")
-    prefix = request.GET.get("q", "").strip()
+    """HTMX typeahead: active canonical tags in a category matching a prefix.
+
+    POST (not GET) so the typed term — which may be sensitive (e.g. "cancer") —
+    travels in the request body and never lands in access logs, browser history,
+    or Referer headers.
+    """
+    category_id = request.POST.get("broad_category")
+    prefix = request.POST.get("q", "").strip()
     tags = []
     if category_id and prefix:
         tags = CanonicalTag.objects.filter(
@@ -55,10 +62,10 @@ def suggest_tags(request):
 
 
 @login_required
-def pool(request, need_id):
+def pool(request, public_id):
     need = get_object_or_404(
         Need.objects.select_related("broad_category"),
-        pk=need_id,
+        public_id=public_id,
         user=request.user,  # ownership guard: only your own pools
     )
     members = pool_for_need(need)

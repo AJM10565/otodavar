@@ -10,6 +10,7 @@ def _signup_data(**overrides):
         "hebrew_name": "יעקב בן רחל",
         "password1": "daven-strong-42",
         "password2": "daven-strong-42",
+        "consent": "on",
     }
     data.update(overrides)
     return data

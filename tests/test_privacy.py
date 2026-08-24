@@ -22,7 +22,7 @@ class PrivacyTests(TestCase):
         na = Need.objects.create(user=a, broad_category=self.cat)
         Need.objects.create(user=b, broad_category=self.cat)
         self.client.login(username="alice", password="daven-strong-42")
-        resp = self.client.get(reverse("pool", args=[na.id]))
+        resp = self.client.get(reverse("pool", args=[na.public_id]))
         body = resp.content.decode()
         self.assertNotIn("bob@secret.com", body)
         self.assertNotIn("bob", body)  # username not leaked
@@ -32,7 +32,7 @@ class PrivacyTests(TestCase):
         b = make_user("bob", "דוד בן לאה", "b@example.com")
         nb = Need.objects.create(user=b, broad_category=self.cat)
         self.client.login(username="alice", password="daven-strong-42")
-        resp = self.client.get(reverse("pool", args=[nb.id]))
+        resp = self.client.get(reverse("pool", args=[nb.public_id]))
         self.assertEqual(resp.status_code, 404)  # ownership guard
 
     def test_unauthenticated_redirected_to_login(self):

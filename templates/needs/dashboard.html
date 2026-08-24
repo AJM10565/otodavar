@@ -14,7 +14,7 @@
           <p class="font-semibold">{{ need.broad_category.name }}</p>
           {% if need.raw_text %}<p class="text-sm text-ink/70">{{ need.raw_text }}</p>{% endif %}
         </div>
-        <a href="{% url 'pool' need.id %}" class="text-gold underline text-sm">See names to daven for</a>
+        <a href="{% url 'pool' need.public_id %}" class="text-gold underline text-sm">See names to daven for</a>
       </li>
     {% endfor %}
   </ul>
@@ -22,4 +22,12 @@
   <p class="text-ink/70">You haven’t added a need yet.
     <a href="{% url 'register_need' %}" class="text-gold underline">Add one</a> to be matched with others.</p>
 {% endif %}
+
+<div class="mt-10 pt-6 border-t border-gold/20">
+  <form method="post" action="{% url 'delete_account' %}"
+        data-confirm="Permanently delete your account and all your needs? This cannot be undone.">
+    {% csrf_token %}
+    <button type="submit" class="text-xs text-red-700 underline">Delete my account and all my data</button>
+  </form>
+</div>
 {% endblock %}

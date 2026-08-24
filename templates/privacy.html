@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Privacy — OtoDavar{% endblock %}
+{% block content %}
+<div class="max-w-2xl space-y-4">
+  <h1 class="text-2xl font-bold text-deep">Privacy at OtoDavar</h1>
+  <p class="text-sm text-ink/70">Early test build — this policy is a plain-language draft for a private test, not final legal terms.</p>
+
+  <h2 class="text-lg font-semibold text-deep">What we collect</h2>
+  <ul class="list-disc pl-5 space-y-1">
+    <li>Your <strong>email</strong> (to sign you in).</li>
+    <li>Your <strong>Hebrew name</strong> (shown to others who share your need, so they can daven for you).</li>
+    <li>The <strong>need</strong> you register (a broad category and optional words), used only to match you.</li>
+  </ul>
+
+  <h2 class="text-lg font-semibold text-deep">How we use it</h2>
+  <p>Solely to match you with others who share the same need and to show each of you the other’s Hebrew name for tefillah. We do not sell your data, show ads, or share it with third parties.</p>
+
+  <h2 class="text-lg font-semibold text-deep">What others can see</h2>
+  <p>Only your Hebrew name and the shared need. Never your email, identity, or your exact words. There is no way to search for a person on OtoDavar.</p>
+
+  <h2 class="text-lg font-semibold text-deep">Your control</h2>
+  <p>You can permanently delete your account and all associated data at any time from your dashboard. Deletion is immediate and irreversible.</p>
+
+  <h2 class="text-lg font-semibold text-deep">Where data lives</h2>
+  <p>Data is stored on Google Cloud infrastructure. This is an early test; the database may be reset at any time.</p>
+
+  <p class="mt-6 text-sm"><a href="{% url 'home' %}" class="text-gold underline">← Home</a></p>
+</div>
+{% endblock %}

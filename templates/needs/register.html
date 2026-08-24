@@ -14,8 +14,9 @@
   <div>
     <label class="block text-sm font-semibold mb-1">Area of need</label>
     <select name="broad_category" id="broad_category" required
-            hx-get="{% url 'suggest_tags' %}" hx-trigger="change from:#sub_tags, keyup changed delay:300ms from:#sub_tags"
-            hx-include="#sub_tags" hx-target="#suggestions">
+            hx-post="{% url 'suggest_tags' %}" hx-trigger="change from:#sub_tags, keyup changed delay:300ms from:#sub_tags"
+            hx-include="#sub_tags" hx-target="#suggestions"
+            hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
       <option value="">Choose one…</option>
       {% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
     </select>
@@ -23,12 +24,12 @@
   <div>
     <label class="block text-sm font-semibold mb-1">A few words (optional)</label>
     <input type="text" name="sub_tags" id="sub_tags" placeholder="e.g. cancer, refuah for a parent"
-           hx-get="{% url 'suggest_tags' %}" hx-trigger="keyup changed delay:300ms"
-           hx-include="#broad_category" hx-target="#suggestions" autocomplete="off">
+           hx-post="{% url 'suggest_tags' %}" hx-trigger="keyup changed delay:300ms"
+           hx-include="#broad_category" hx-target="#suggestions" autocomplete="off"
+           hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
     <div id="suggestions" class="mt-1"></div>
     <p class="text-xs text-ink/60 mt-1">Separate multiple with commas. This is never shown to anyone.</p>
   </div>
   <button type="submit" class="rounded-md bg-deep text-white px-5 py-2">Add need</button>
 </form>
-<style>input,select{border:1px solid #b8894b66;border-radius:.375rem;padding:.4rem .6rem;width:100%;background:#fff}</style>
 {% endblock %}

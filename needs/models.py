@@ -1,3 +1,5 @@
+import uuid
+
 from django.conf import settings
 from django.db import models
 from django.utils.text import slugify
@@ -122,6 +124,7 @@ class Need(models.Model):
     """A user's registered need: one broad category + free-form raw text, normalized
     into canonical tags. Pool membership derives from these rows."""
 
+    public_id = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="needs"
     )
