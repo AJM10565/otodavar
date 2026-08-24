@@ -42,7 +42,12 @@ class CoreFlowE2E(StaticLiveServerTestCase):
         super().setUpClass()
         SHOTS.mkdir(exist_ok=True)
         cls._pw = sync_playwright().start()
-        cls._browser = cls._pw.chromium.launch()
+        # Watch it happen: E2E_HEADED=1 shows a real browser window;
+        # E2E_SLOWMO=500 slows each action to 500ms so it's followable.
+        headed = os.environ.get("E2E_HEADED") == "1"
+        slow_mo = int(os.environ.get("E2E_SLOWMO", "0"))
+        cls._browser = cls._pw.chromium.launch(headless=not headed, slow_mo=slow_mo)
+        cls._trace = os.environ.get("E2E_TRACE") == "1"
 
     @classmethod
     def tearDownClass(cls):
@@ -61,7 +66,10 @@ class CoreFlowE2E(StaticLiveServerTestCase):
             Profile.objects.create(user=u, hebrew_name=hebrew)
             Need.objects.create(user=u, broad_category=cat)
 
-        self.page = self._browser.new_page()
+        self.context = self._browser.new_context()
+        if self._trace:
+            self.context.tracing.start(screenshots=True, snapshots=True, sources=True)
+        self.page = self.context.new_page()
         self.console_errors = []
         self.failed_requests = []
         self.page.on(
@@ -71,7 +79,11 @@ class CoreFlowE2E(StaticLiveServerTestCase):
         self.page.on("requestfailed", lambda r: self.failed_requests.append(r.url))
 
     def tearDown(self):
+        if self._trace:
+            trace_path = SHOTS / f"trace-{self._testMethodName}.zip"
+            self.context.tracing.stop(path=str(trace_path))
         self.page.close()
+        self.context.close()
 
     def _url(self, path):
         return f"{self.live_server_url}{path}"
